@@ -3,28 +3,37 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Pick · 추천 꿀템 모음</title>
+  <title>Daily Picks · 오늘의 쿠팡 꿀템 모음</title>
   <style>
-    :root { --bg:#0f1115; --card:#181b22; --line:#262b36; --txt:#f4f6fa; --muted:#9aa3b2; --accent:#ff5a36; }
+    :root { --bg:#0f1115; --card:#181b22; --line:#262b36; --txt:#f4f6fa; --muted:#9aa3b2; --accent:#ff5a36; --orange:#ff8a00; --yellow:#ffe228; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Segoe UI",sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; display:flex; justify-content:center; padding:24px 16px 48px; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; display:flex; justify-content:center; padding:24px 16px 48px; }
     .wrap { width:100%; max-width:440px; }
     .langs { display:flex; justify-content:flex-end; gap:6px; margin-bottom:14px; }
     .langs button { background:var(--card); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:600; cursor:pointer; }
     .langs button.active { background:var(--txt); color:var(--bg); border-color:var(--txt); }
-    .head { text-align:center; margin-bottom:18px; }
+    .head { text-align:center; margin-bottom:16px; }
     .badge { display:inline-block; background:rgba(255,90,54,.14); color:#ff7c5f; border:1px solid rgba(255,90,54,.35); padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700; margin-bottom:10px; }
-    h1 { font-size:22px; letter-spacing:-.02em; margin-bottom:6px; }
+    h1 { font-size:23px; letter-spacing:-.02em; margin-bottom:6px; }
     .sub { color:var(--muted); font-size:13px; line-height:1.45; }
-    .notice { background:#141821; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:11.5px; color:var(--muted); line-height:1.5; margin-bottom:18px; text-align:center; }
-    .item { background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin-bottom:14px; transition:transform .15s ease; }
+    .how { background:linear-gradient(135deg,#ff5a36,#ff8a00); color:#fff; border-radius:14px; padding:11px 14px; font-size:13px; font-weight:700; text-align:center; line-height:1.45; margin-bottom:14px; }
+    .notice { background:#141821; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:11.5px; color:var(--muted); line-height:1.5; margin-bottom:16px; text-align:center; }
+    .item { background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin-bottom:16px; transition:transform .15s ease; }
     .item:hover { transform:translateY(-2px); }
+    .item.new { border:2px solid var(--orange); box-shadow:0 0 0 4px rgba(255,138,0,.12); }
+    .thumbwrap { position:relative; }
     .thumb { width:100%; height:220px; object-fit:cover; display:block; background:#0b0d11; }
+    .num-float { position:absolute; left:12px; top:12px; background:var(--orange); color:#111; font-size:14px; font-weight:900; padding:5px 11px; border-radius:999px; letter-spacing:.02em; box-shadow:0 2px 8px rgba(0,0,0,.35); }
+    .new-float { position:absolute; right:12px; top:12px; background:var(--yellow); color:#111; font-size:12px; font-weight:900; padding:5px 10px; border-radius:999px; }
     .body { padding:14px 16px 16px; }
-    .num { display:inline-block; background:var(--accent); color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; margin-bottom:8px; }
+    .tagline { font-size:12px; color:#ff9b6b; font-weight:700; margin-bottom:6px; }
     .title { font-size:16.5px; font-weight:700; margin-bottom:5px; line-height:1.35; }
-    .desc { font-size:13px; color:var(--muted); line-height:1.45; margin-bottom:14px; }
-    .btn { display:block; width:100%; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:12px; border-radius:12px; }
+    .desc { font-size:13px; color:var(--muted); line-height:1.45; margin-bottom:10px; }
+    .price-row { display:flex; align-items:baseline; gap:8px; margin-bottom:12px; }
+    .price { color:var(--orange); font-size:22px; font-weight:900; letter-spacing:-.01em; }
+    .price-note { color:#6b7485; font-size:11px; }
+    .btn { display:block; width:100%; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:800; font-size:16px; padding:15px; border-radius:13px; letter-spacing:-.01em; }
+    .btn:active { transform:scale(.99); }
     .soon { background:#13161d; border:1px dashed var(--line); border-radius:16px; padding:16px; text-align:center; color:var(--muted); font-size:13px; }
     footer { margin-top:26px; text-align:center; font-size:11px; color:#6b7485; line-height:1.5; }
   </style>
@@ -39,45 +48,75 @@
 
     <div class="head">
       <span class="badge" data-i18n="badge">DAILY PICKS · 실전 꿀템</span>
-      <h1 data-i18n="h1">영상 속 제품 모음</h1>
-      <p class="sub" data-i18n="sub">쇼츠에서 본 제품 번호를 눌러 바로 확인하세요.</p>
+      <h1 data-i18n="h1">오늘의 쿠팡 꿀템 모음</h1>
+      <p class="sub" data-i18n="sub">영상에서 본 번호를 누르면 쿠팡으로 바로 이동합니다.</p>
     </div>
+
+    <div class="how" data-i18n="how">👇 번호 확인 → 버튼 1탭 → 쿠팡에서 바로 보기!</div>
 
     <div class="notice" data-i18n="disc">
       이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
     </div>
 
-    <article class="item">
-      <img class="thumb" src="handwarmer.jpg" alt="스피디 양면발열 손난로 겸용 보조배터리 5200mAh" />
+    <!-- NO. 04 (최신) -->
+    <article class="item new" id="no04">
+      <div class="thumbwrap">
+        <img class="thumb" src="no04_clean.jpg" alt="누아트 LED 충전식 손난로 양면발열 손난로 보조배터리 5000mAh C타입" />
+        <span class="num-float">NO. 04</span>
+        <span class="new-float">NEW</span>
+      </div>
       <div class="body">
-        <span class="num">NO. 01</span>
-        <div class="title" data-i18n="i1_title">스피디 양면발열 손난로 겸용 보조배터리 5200mAh</div>
-        <p class="desc" data-i18n="i1_desc">켜자마자 3초 만에 따끈한 양면 발열 손난로. 급할 땐 스마트폰 보조배터리로도 충전 가능!</p>
-        <a class="btn" href="https://link.coupang.com/a/jGtCxlemk0" target="_blank" rel="noopener sponsored" data-i18n="btn">쿠팡에서 최저가 확인하기 →</a>
+        <div class="tagline" data-i18n="i4_tag">겨울 출근길 필수템 · 손난로</div>
+        <div class="title" data-i18n="i4_title">누아트 LED 충전식 손난로 양면발열 손난로 보조배터리 5000mAh C타입</div>
+        <p class="desc" data-i18n="i4_desc">켜면 양면에서 따뜻하게! 5000mAh 보조배터리 2in1, LED로 온도까지 한눈에.</p>
+        <div class="price-row">
+          <span class="price" data-i18n="i4_price">8,800원~</span>
+          <span class="price-note" data-i18n="i4_note">2026.12.22 최저가 추적 기준 · 쿠팡에서 확인</span>
+        </div>
+        <a class="btn" href="https://link.coupang.com/a/jGBaP7bAVU" target="_blank" rel="noopener sponsored" data-i18n="btn">쿠팡에서 바로 보기 →</a>
       </div>
     </article>
 
+    <!-- NO. 03 -->
     <article class="item">
-      <img class="thumb" src="antifog_clean.jpg" alt="더클래스 안티포그 김서림 방지제" />
-      <div class="body">
-        <span class="num">NO. 02</span>
-        <div class="title" data-i18n="i2_title">더클래스 안티포그 김서림 방지제</div>
-        <p class="desc" data-i18n="i2_desc">겨울 아침 차량 앞유리 김서림, 칙 뿌리고 닦아만 주면 맑은 시야 확보 끝!</p>
-        <a class="btn" href="https://link.coupang.com/a/jGtKp6mvx6" target="_blank" rel="noopener sponsored" data-i18n="btn">쿠팡에서 최저가 확인하기 →</a>
+      <div class="thumbwrap">
+        <img class="thumb" src="foam_clean.jpg" alt="버블싹 폼 클리너" loading="lazy" />
+        <span class="num-float">NO. 03</span>
       </div>
-    </article>
-
-    <article class="item">
-      <img class="thumb" src="foam_clean.jpg" alt="버블싹 폼 클리너" />
       <div class="body">
-        <span class="num">NO. 03</span>
         <div class="title" data-i18n="i3_title">버블싹 폼 클리너</div>
         <p class="desc" data-i18n="i3_desc">더러워진 흰 운동화, 물 안 쓰고 거품만 짜서 슥슥 닦아주면 새 신발처럼 깔끔!</p>
-        <a class="btn" href="https://link.coupang.com/a/jGtNbtmutM" target="_blank" rel="noopener sponsored" data-i18n="btn">쿠팡에서 최저가 확인하기 →</a>
+        <a class="btn" href="https://link.coupang.com/a/jGtNbtmutM" target="_blank" rel="noopener sponsored" data-i18n="btn">쿠팡에서 바로 보기 →</a>
       </div>
     </article>
 
-    <div class="soon" data-i18n="soon">NO. 04 · 매일 오전 9시 새 꿀템이 업데이트됩니다.</div>
+    <!-- NO. 02 -->
+    <article class="item">
+      <div class="thumbwrap">
+        <img class="thumb" src="antifog_clean.jpg" alt="더클래스 안티포그 김서림 방지제" loading="lazy" />
+        <span class="num-float">NO. 02</span>
+      </div>
+      <div class="body">
+        <div class="title" data-i18n="i2_title">더클래스 안티포그 김서림 방지제</div>
+        <p class="desc" data-i18n="i2_desc">겨울 아침 차량 앞유리 김서림, 칙 뿌리고 닦아만 주면 맑은 시야 확보 끝!</p>
+        <a class="btn" href="https://link.coupang.com/a/jGtKp6mvx6" target="_blank" rel="noopener sponsored" data-i18n="btn">쿠팡에서 바로 보기 →</a>
+      </div>
+    </article>
+
+    <!-- NO. 01 -->
+    <article class="item">
+      <div class="thumbwrap">
+        <img class="thumb" src="handwarmer.jpg" alt="스피디 양면발열 손난로 겸용 보조배터리 5200mAh" loading="lazy" />
+        <span class="num-float">NO. 01</span>
+      </div>
+      <div class="body">
+        <div class="title" data-i18n="i1_title">스피디 양면발열 손난로 겸용 보조배터리 5200mAh</div>
+        <p class="desc" data-i18n="i1_desc">켜자마자 3초 만에 따끈한 양면 발열 손난로. 급할 땐 스마트폰 보조배터리로도 충전 가능!</p>
+        <a class="btn" href="https://link.coupang.com/a/jGtCxlemk0" target="_blank" rel="noopener sponsored" data-i18n="btn">쿠팡에서 바로 보기 →</a>
+      </div>
+    </article>
+
+    <div class="soon" data-i18n="soon">NO. 05 · 매일 오전 9시 새 꿀템이 업데이트됩니다.</div>
 
     <footer data-i18n="foot">
       제휴 링크를 통해 구매 시 판매가 변동 없이 소정의 수수료가 지급될 수 있습니다.<br />
@@ -89,47 +128,65 @@
     const T = {
       ko: {
         badge: "DAILY PICKS · 실전 꿀템",
-        h1: "영상 속 제품 모음",
-        sub: "쇼츠에서 본 제품 번호를 눌러 바로 확인하세요.",
+        h1: "오늘의 쿠팡 꿀템 모음",
+        sub: "영상에서 본 번호를 누르면 쿠팡으로 바로 이동합니다.",
+        how: "👇 번호 확인 → 버튼 1탭 → 쿠팡에서 바로 보기!",
         disc: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+        i4_tag: "겨울 출근길 필수템 · 손난로",
+        i4_title: "누아트 LED 충전식 손난로 양면발열 손난로 보조배터리 5000mAh C타입",
+        i4_desc: "켜면 양면에서 따뜻하게! 5000mAh 보조배터리 2in1, LED로 온도까지 한눈에.",
+        i4_price: "8,800원~",
+        i4_note: "2026.12.22 최저가 추적 기준 · 쿠팡에서 확인",
         i1_title: "스피디 양면발열 손난로 겸용 보조배터리 5200mAh",
         i1_desc: "켜자마자 3초 만에 따끈한 양면 발열 손난로. 급할 땐 스마트폰 보조배터리로도 충전 가능!",
         i2_title: "더클래스 안티포그 김서림 방지제",
         i2_desc: "겨울 아침 차량 앞유리 김서림, 칙 뿌리고 닦아만 주면 맑은 시야 확보 끝!",
         i3_title: "버블싹 폼 클리너",
         i3_desc: "더러워진 흰 운동화, 물 안 쓰고 거품만 짜서 슥슥 닦아주면 새 신발처럼 깔끔!",
-        btn: "쿠팡에서 최저가 확인하기 →",
-        soon: "NO. 04 · 매일 오전 9시 새 꿀템이 업데이트됩니다.",
+        btn: "쿠팡에서 바로 보기 →",
+        soon: "NO. 05 · 매일 오전 9시 새 꿀템이 업데이트됩니다.",
         foot: "제휴 링크를 통해 구매 시 판매가 변동 없이 소정의 수수료가 지급될 수 있습니다.<br/>※ 가격·재고는 판매처에서 실시간 확인해 주세요."
       },
       en: {
         badge: "DAILY PICKS · ESSENTIALS",
-        h1: "Products From My Shorts",
-        sub: "Tap the matching item number from the video.",
+        h1: "Today's Coupang Picks",
+        sub: "Tap the number from the video to jump straight to Coupang.",
+        how: "👇 Find the number → one tap → view it on Coupang!",
         disc: "#ad · As an affiliate, I may earn a small commission from qualifying purchases.",
+        i4_tag: "Winter commute essential · Hand warmer",
+        i4_title: "NUART LED Rechargeable Hand Warmer 5000mAh (Dual-Side Heat, Power Bank)",
+        i4_desc: "Dual-side warmth at the push of a button, 5000mAh power bank in one, and LED temperature display at a glance.",
+        i4_price: "from ₩8,800",
+        i4_note: "Lowest-price tracker as of Dec 22, 2026 · check on Coupang",
         i1_title: "Dual-Heat Rechargeable Hand Warmer 5200mAh",
         i1_desc: "Compact palm-sized dual-heat warmer that doubles as a USB-C phone charger.",
         i2_title: "Car Windshield Anti-Fog Spray",
         i2_desc: "Spray and wipe once for crystal-clear visibility on freezing winter mornings.",
         i3_title: "Waterless Sneaker Foam Cleaner",
         i3_desc: "Pump, wipe, and bring dirty white sneakers back to bright clean in seconds.",
-        btn: "Check Today's Price →",
-        soon: "NO. 04 · Updated daily at 9 AM KST.",
+        btn: "View on Coupang →",
+        soon: "NO. 05 · Updated daily at 9 AM KST.",
         foot: "Affiliate links do not change your price.<br/>Check live price & stock on the retailer page."
       },
       ja: {
         badge: "DAILY PICKS · 便利アイテム",
-        h1: "動画で紹介したアイテム",
-        sub: "ショート動画の番号からすぐチェックできます。",
+        h1: "今日のクーパンおすすめ",
+        sub: "動画の番号をタップするとクーパンに直接移動します。",
+        how: "👇 番号を確認 → ボタンを1タップ → クーパンでチェック！",
         disc: "※当サイトはアフィリエイト広告を含みます（購入で報酬が発生する場合あり）。",
+        i4_tag: "冬の通勤の必需品・充電式カイロ",
+        i4_title: "ヌアート LED 充電式カイロ 5000mAh（両面発熱・モバイルバッテリー兼用）",
+        i4_desc: "スイッチひとつで両面発熱！5000mAhのモバイルバッテリー兼用で、LED温度表示もひと目で確認。",
+        i4_price: "8,800ウォン〜",
+        i4_note: "2026.12.22 最安値追跡基準・クーパンで確認",
         i1_title: "両面発熱 充電式カイロ 5200mAh（バッテリー兼用）",
         i1_desc: "手のひらサイズで3秒発熱。いざという時はスマホ充電にも対応！",
         i2_title: "車用ガラス曇り止め アンチフォグスプレー",
         i2_desc: "冬の朝、サッと拭くだけでフロントガラスの曇りをスッキリ解消！",
         i3_title: "泡タイプ スニーカーフォームクリーナー",
         i3_desc: "水なしOK！泡を出して拭くだけで白いスニーカーがピカピカに。",
-        btn: "商品ページをチェックする →",
-        soon: "NO. 04 · 毎日朝9時に更新中",
+        btn: "クーパンで今すぐ見る →",
+        soon: "NO. 05 · 毎日朝9時に更新中",
         foot: "※価格・在庫はリンク先の販売ページでご確認ください。"
       }
     };
